@@ -1,0 +1,47 @@
+{
+  "name": "FileVanish - Private File Vault",
+  "short_name": "FileVanish",
+  "description": "Zero-Knowledge end-to-end encrypted file sharing",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#000000",
+  "theme_color": "#10b981",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "share_target": {
+    "action": "/?share=true",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  },
+  "shortcuts": [
+    {
+      "name": "New Handover",
+      "short_name": "Upload",
+      "description": "Start a new secure file handover",
+      "url": "/"
+    },
+    {
+      "name": "View Vault",
+      "short_name": "Vault",
+      "description": "Manage active shares",
+      "url": "/vault"
+    }
+  ]
+}

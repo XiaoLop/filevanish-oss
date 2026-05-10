@@ -1,0 +1,9 @@
+/
+  Link: </.well-known/api-catalog>; rel="api-catalog", </docs>; rel="service-doc", </.well-known/api-catalog>; rel="service-desc", </.well-known/openid-configuration>; rel="openid-configuration", </.well-known/oauth-protected-resource>; rel="oauth-protected-resource", </.well-known/mcp/server-card.json>; rel="mcp-server"
+  X-Robots-Tag: all
+
+/app
+  Link: </.well-known/api-catalog>; rel="api-catalog", </docs>; rel="service-doc", </.well-known/mcp/server-card.json>; rel="mcp-server"
+
+/.well-known/*
+  Access-Control-Allow-Origin: *

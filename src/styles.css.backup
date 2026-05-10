@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 3.5%;
+    --foreground: 220 10% 90%;
+    
+    --card: 240 6% 6%;
+    --card-foreground: 220 10% 90%;
+    
+    --popover: 240 6% 6%;
+    --popover-foreground: 220 10% 90%;
+    
+    --primary: 239 84% 67%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 240 6% 12%;
+    --secondary-foreground: 220 10% 90%;
+    
+    --muted: 240 6% 12%;
+    --muted-foreground: 220 8% 55%;
+    
+    --accent: 239 84% 67%;
+    --accent-foreground: 239 84% 95%;
+    
+    --success: 239 84% 67%;
+    --success-foreground: 239 84% 95%;
+    
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 220 10% 90%;
+    
+    --border: 240 6% 13%;
+    --input: 240 6% 10%;
+    --ring: 239 84% 67%;
+    
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/30;
+    letter-spacing: 0.01em;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-tight;
+  }
+}
+
+/* Glass morphism panels */
+.glass-panel {
+  background: linear-gradient(180deg, rgba(30, 32, 38, 0.4) 0%, rgba(15, 16, 20, 0.8) 100%);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Indigo gradient for headings and accents */
+.indigo-gradient-text {
+  background: linear-gradient(135deg, #A5B4FC 0%, #6366F1 50%, #4338CA 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Trust/indigo gradient for verified states */
+.trust-gradient-text {
+  background: linear-gradient(135deg, #A5B4FC 0%, #6366F1 50%, #4338CA 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Subtle divider */
+.section-divider::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.15), transparent);
+}
+
+/* Noise overlay */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Shimmer loading animation */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.04) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Tab triggers */
+.tabs-trigger-container {
+  display: flex !important;
+  width: 100% !important;
+  gap: 4px !important;
+  background: rgba(255, 255, 255, 0.02) !important;
+  padding: 4px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.tabs-trigger-container > [role=tab] {
+  flex: 1 !important;
+  min-height: 44px !important;
+  padding: 10px 16px !important;
+  border-radius: 8px !important;
+  color: var(--muted-foreground) !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  text-align: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: none !important;
+  transition: all 0.2s ease !important;
+}
+
+.tabs-trigger-container > [role=tab][data-state=active] {
+  color: hsl(var(--primary)) !important;
+  background-color: hsl(var(--card)) !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Grid cell background for hero */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(circle at center, black 30%, transparent 70%);
+  -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 70%);
+}
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.3);
+}

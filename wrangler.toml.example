@@ -1,0 +1,22 @@
+name = "filevanish"
+compatibility_date = "2025-12-01"
+pages_build_output_dir = "dist"
+
+[vars]
+MAX_UPLOAD_BYTES = "2147483648"  # 2GB max per file
+
+# R2 Bucket — replace with your own bucket name (run: npx wrangler r2 bucket create filevanish-storage)
+[[r2_buckets]]
+binding = "BUCKET_APAC_SG"
+bucket_name = "filevanish-storage"
+
+# D1 Database — replace database_id with your own (run: npx wrangler d1 create filevanish-db)
+[[d1_databases]]
+binding = "DB"
+database_name = "filevanish-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# KV Namespace for Rate Limiting (run: npx wrangler kv namespace create RATE_LIMITER)
+[[kv_namespaces]]
+binding = "RATE_LIMITER"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"

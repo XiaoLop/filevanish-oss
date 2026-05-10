@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    
+    <!-- Primary Meta Tags -->
+    <title>FileVanish — Send files that vanish. Encrypted, auto-delete.</title>
+    <meta name="title" content="FileVanish — Send files that vanish. Encrypted, auto-delete." />
+    <meta name="description" content="Send files that vanish. Encrypted in your browser. Burn after one read or auto-expire. No tracking. Free up to 100MB, Pro up to 2GB. WeTransfer alternative with end-to-end encryption." />
+    <meta name="keywords" content="send files that vanish, self destructing file links, burn after reading file share, wetransfer alternative encrypted, send files privately, end-to-end encrypted file transfer, secure file sharing no registration, private file sharing 2026, AES-256 encryption, send confidential documents" />
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://filevanish.com/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://filevanish.com/" />
+    <meta property="og:title" content="FileVanish — Send files that vanish." />
+    <meta property="og:description" content="Encrypted in your browser. Burns after one read or auto-expires. Not even we can see them." />
+    <meta property="og:image" content="https://filevanish.com/og-image.png?v=retro-v1" />
+    <meta property="og:image:secure_url" content="https://filevanish.com/og-image.png?v=retro-v1" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@cloudcap10" />
+    <meta name="twitter:domain" content="filevanish.com" />
+    <meta name="twitter:url" content="https://filevanish.com/" />
+    <meta name="twitter:title" content="FileVanish — Send files that vanish." />
+    <meta name="twitter:description" content="Encrypted in your browser. Burns after one read or auto-expires. Free up to 100MB. Pro up to 2GB." />
+    <meta name="twitter:image" content="https://filevanish.com/og-image.png?v=retro-v1" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" />
+    
+    <!-- Google Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "FileVanish",
+        "operatingSystem": "Web",
+        "applicationCategory": "FileSharingApplication",
+        "url": "https://filevanish.com/",
+        "image": "https://filevanish.com/og-image.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Zero-Knowledge encrypted file sharing platform. Client-side AES-256-GCM encryption. No AI training on user data.",
+        "featureList": [
+          "End-to-End Encryption",
+          "Zero-Knowledge Architecture",
+          "Burn After Reading",
+          "Multipart Chunking",
+          "Large File Support up to 2GB",
+          "Passphrase Protection",
+          "File Requests (Pro)",
+          "AI-Free Policy"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "FileVanish",
+        "url": "https://filevanish.com/",
+        "logo": "https://filevanish.com/favicon.svg"
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does zero-knowledge encryption work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your files are encrypted in your browser using AES-256-GCM before they ever leave your device. The encryption keys are generated locally and never sent to our servers. This means we literally cannot read your files, even if compelled to."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can FileVanish access my files?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Your files are encrypted client-side, and only the passphrase holder can decrypt them. We never see your unencrypted data, your keys, or your passphrases. This is verified by our architecture."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when a link expires?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Once a link reaches its expiry or download limit, the encrypted file is permanently deleted from our servers. No backups, no recovery. This is by design for your privacy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is burn after reading?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When you enable burn after reading, your file link self-destructs after the first download. The recipient gets exactly one chance to decrypt and save the file, then it is gone forever."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a file size limit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Free accounts can share files up to 100MB. Pro accounts can share files up to 2GB. All files are encrypted with the same AES-256-GCM standard regardless of size."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to create an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No account is required to share files. You can start encrypting and sharing immediately. Pro features are available after upgrading."
+            }
+          }
+        ]
+      }
+    ]
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+    if (navigator.modelContext && navigator.modelContext.registerTool) {
+      const controller = new AbortController();
+
+      navigator.modelContext.registerTool({
+        name: "filevanish-upload",
+        description: "Upload an encrypted file to FileVanish and get a secure share link",
+        inputSchema: {
+          type: "object",
+          properties: {
+            filename: { type: "string", description: "Name of the file to share" },
+            encryption_mode: { type: "string", enum: ["quick", "password", "generated"], description: "Encryption mode: quick (key in link), password, or auto-generated passphrase" },
+            expires_in: { type: "string", enum: ["1h", "1d", "7d", "30d"], description: "When the share link expires" }
+          },
+          required: ["filename"]
+        },
+        execute: async (args) => {
+          return JSON.stringify({ message: "Navigate to https://filevanish.com/app to upload and encrypt a file. Client-side encryption is required before upload." });
+        },
+        signal: controller.signal
+      });
+
+      navigator.modelContext.registerTool({
+        name: "filevanish-retrieve",
+        description: "Get information about a shared file by its ID or URL",
+        inputSchema: {
+          type: "object",
+          properties: {
+            file_id: { type: "string", description: "The file ID from the share URL (e.g. filevanish.com/s/{id})" }
+          },
+          required: ["file_id"]
+        },
+        execute: async (args) => {
+          try {
+            const res = await fetch(`/api/meta/${args.file_id}`);
+            const data = await res.json();
+            return JSON.stringify(data, null, 2);
+          } catch (e) {
+            return JSON.stringify({ error: "Failed to fetch file metadata" });
+          }
+        },
+        signal: controller.signal
+      });
+
+      navigator.modelContext.registerTool({
+        name: "filevanish-vault",
+        description: "List files in the authenticated user's encrypted vault",
+        inputSchema: {
+          type: "object",
+          properties: {}
+        },
+        execute: async () => {
+          try {
+            const res = await fetch('/api/vault', { credentials: 'include' });
+            const data = await res.json();
+            return JSON.stringify(data, null, 2);
+          } catch (e) {
+            return JSON.stringify({ error: "Not authenticated or failed to fetch vault" });
+          }
+        },
+        signal: controller.signal
+      });
+
+      navigator.modelContext.registerTool({
+        name: "filevanish-pricing",
+        description: "Get FileVanish pricing and plan information",
+        inputSchema: {
+          type: "object",
+          properties: {}
+        },
+        execute: async () => {
+          return JSON.stringify({
+            free: { max_file_size: "100 MB", encryption: ["quick"], expiry: ["1h","1d","7d"], max_views_per_link: 5, daily_uploads: 10 },
+            pro: { price: "$5/month or $48/year", max_file_size: "2 GB", encryption: ["quick","password","generated"], expiry: ["1h","1d","7d","30d"], max_views: "unlimited", features: ["burn_after_reading","file_requests","cloud_vault"] }
+          }, null, 2);
+        },
+        signal: controller.signal
+      });
+    }
+    </script>
+  </body>
+</html>

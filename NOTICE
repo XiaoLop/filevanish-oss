@@ -1,0 +1,17 @@
+FileVanish
+Copyright 2026 Joven Talasan
+
+Licensed under the Apache License, Version 2.0 (the "License").
+You may obtain a copy of the License at:
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+This product includes software developed by:
+- The React project (https://react.dev) — MIT
+- Vite (https://vitejs.dev) — MIT
+- Cloudflare Workers SDK (https://github.com/cloudflare/workers-sdk) — MIT/Apache-2.0
+- Radix UI (https://www.radix-ui.com) — MIT
+- TailwindCSS (https://tailwindcss.com) — MIT
+
+The "FileVanish" name and brand are trademarks of the project owner.
+Forks must use a different name/brand if redistributed publicly.

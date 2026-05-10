@@ -1,0 +1,34 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Professional Pure Black Background -->
+  <rect width="1200" height="630" fill="#000000"/>
+  
+  <!-- Abstract Data Grid (Refined) -->
+  <path d="M0 80H1200M0 160H1200M0 240H1200M0 320H1200M0 400H1200M0 480H1200M0 560H1200M80 0V630M160 0V630M240 0V630M320 0V630M400 0V630M480 0V630M560 0V630M640 0V630M720 0V630M800 0V630M880 0V630M960 0V630M1040 0V630M1120 0V630" stroke="#10B981" stroke-width="1" stroke-opacity="0.05"/>
+
+  <!-- Centered Vault Lock Icon Group -->
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="15" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <rect x="540" y="200" width="120" height="120" rx="32" fill="#09090B" stroke="#10B981" stroke-width="2" stroke-opacity="0.3" filter="url(#glow)"/>
+  
+  <!-- Lock Icon Path -->
+  <path d="M580 260V245C580 233.954 588.954 225 600 225C611.046 225 620 233.954 620 245V260M570 260H630V295H570V260ZM600 275V283" stroke="#10B981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Main Branding -->
+  <text x="600" y="420" text-anchor="middle" fill="white" style="font-family: sans-serif; font-size: 72px; font-weight: 900; letter-spacing: -0.05em; text-transform: uppercase;">FILEVANISH</text>
+  <text x="600" y="470" text-anchor="middle" fill="#10B981" style="font-family: sans-serif; font-size: 24px; font-weight: 800; letter-spacing: 0.4em; text-transform: uppercase;">ZERO-KNOWLEDGE VAULT</text>
+
+  <!-- Technical Stats Badges -->
+  <rect x="400" y="520" width="180" height="40" rx="20" fill="#18181B" stroke="#27272A"/>
+  <text x="490" y="545" text-anchor="middle" fill="#10B981" style="font-family: monospace; font-size: 14px; font-weight: 700; text-transform: uppercase;">AES-256-GCM</text>
+  
+  <rect x="620" y="520" width="180" height="40" rx="20" fill="#18181B" stroke="#27272A"/>
+  <text x="710" y="545" text-anchor="middle" fill="#10B981" style="font-family: monospace; font-size: 14px; font-weight: 700; text-transform: uppercase;">LOCAL CRYPTO</text>
+
+  <!-- High-End Border -->
+  <rect x="30" y="30" width="1140" height="570" rx="24" stroke="#10B981" stroke-width="2" stroke-opacity="0.1"/>
+</svg>

@@ -1,0 +1,320 @@
+import { ReactNode, useState, useEffect } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
+import { 
+  Menu, 
+  X, 
+  LayoutDashboard,
+  Trash2,
+  FileText,
+  UserPlus,
+  QrCode,
+  Copy,
+  ChevronRight,
+  ShieldCheck,
+  Zap,
+  Activity,
+  Layers,
+  HelpCircle,
+  Settings,
+  DownloadCloud
+} from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { useHistory } from '@/hooks/useHistory';
+import { useTheme } from '@/hooks/useTheme';
+import { toast } from 'sonner';
+import { motion, AnimatePresence } from 'framer-motion';
+
+interface DashboardShellProps {
+  children: ReactNode;
+}
+
+export default function DashboardShell({ children }: DashboardShellProps) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [ping, setPing] = useState<number | null>(null);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { history, clearHistory } = useHistory();
+  const { settings } = useTheme();
+
+  useEffect(() => {
+    const checkPing = async () => {
+      const url = `https://filevanish.com/robots.txt?t=${Date.now()}`;
+      const start = performance.now();
+      try {
+        await fetch(url, { method: 'HEAD', cache: 'no-store', mode: 'no-cors' });
+        const end = performance.now();
+        setPing(Math.round(end - start));
+      } catch (e) {
+        setPing(null);
+      }
+    };
+
+    checkPing();
+    const interval = setInterval(checkPing, 10000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const handleCopy = (text: string) => {
+    navigator.clipboard.writeText(text);
+    toast.success("Copied to clipboard");
+  };
+
+  const navItems = [
+    { label: 'Dashboard', icon: LayoutDashboard, path: '/' },
+    { label: 'Active Vaults', icon: ShieldCheck, path: '/vault' },
+    { label: 'User Guide', icon: HelpCircle, path: '/docs?tab=user-guide' },
+    { label: 'Features', icon: Layers, path: '/features' },
+    { label: 'Mission', icon: Zap, path: '/about' },
+  ];
+
+  const legalItems = [
+    { label: 'Privacy', path: '/privacy' },
+    { label: 'Terms', path: '/terms' },
+  ];
+
+  return (
+    <div className="flex h-screen bg-black text-white overflow-hidden font-sans selection:bg-emerald-500/20 selection:text-emerald-200 text-left">
+      <aside className="hidden lg:flex flex-col w-72 bg-black border-r border-zinc-900 relative z-20">
+        <div className="h-24 flex items-center px-8 border-b border-zinc-900 bg-black shrink-0">
+          <Link to="/" className="flex items-center gap-4">
+            {settings.logoUrl ? (
+              <img src={settings.logoUrl} className="h-12 w-12 object-contain drop-shadow-[0_0_15px_rgba(16,185,129,0.2)] group-hover:scale-110 transition-transform duration-500" alt={`${settings.companyName} Logo`} />
+            ) : (
+              <img src="/logo-mark.svg" className="h-12 w-12 drop-shadow-[0_0_15px_rgba(16,185,129,0.2)] group-hover:scale-110 transition-transform duration-500" alt="FileVanish Logo" />
+            )}
+            <span className="text-[18px] font-black tracking-tighter text-white uppercase leading-none">{settings.companyName}</span>
+          </Link>
+        </div>
+
+        <div className="flex-1 flex flex-col overflow-y-auto no-scrollbar pt-8">
+          <nav className="px-4 space-y-1 mb-10 text-left">
+            <p className="px-4 mb-3 text-[10px] font-black uppercase tracking-[0.3em] text-zinc-600">Main</p>
+            {navItems.map((item) => (
+              <Link 
+                key={item.path} 
+                to={item.path}
+                className={cn(
+                  "flex items-center gap-3 px-4 py-3 rounded-xl text-[12px] font-black transition-all group tracking-widest",
+                  location.pathname === item.path 
+                    ? "bg-emerald-500 text-black shadow-[0_0_20px_rgba(16,185,129,0.3)]" 
+                    : "text-zinc-500 hover:bg-zinc-900 hover:text-white"
+                )}
+              >
+                <item.icon className={cn("w-4 h-4", location.pathname === item.path ? "text-black" : "text-zinc-600 group-hover:text-emerald-500")} />
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="px-4 border-t border-zinc-900 pt-8 pb-8">
+            <div className="flex items-center justify-between px-4 mb-4 text-left">
+              <p className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-600">Local Status</p>
+            </div>
+            
+            <div className="px-2 space-y-5">
+              <Link to="/vault" className="block p-5 bg-zinc-900/50 rounded-2xl border border-zinc-800 shadow-inner group hover:border-emerald-500/30 transition-all backdrop-blur-sm">
+                <p className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-500 mb-2">Active Pushes</p>
+                <div className="flex items-center justify-between">
+                  <span className="text-3xl font-black text-white">{history.length}</span>
+                  <ChevronRight className="w-5 h-5 text-zinc-700 group-hover:text-emerald-500 transition-colors" />
+                </div>
+              </Link>
+
+              <div className="p-5 bg-zinc-950 rounded-2xl border border-zinc-800 shadow-2xl">
+                <p className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-600 mb-3">Vault Integrity</p>
+                <div className="flex items-center gap-2.5">
+                  <ShieldCheck className="w-4 h-4 text-emerald-500" />
+                  <span className="text-[11px] font-black text-white tracking-widest">100% FILEVANISH</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="p-8 border-t border-zinc-900 space-y-8 mt-4">
+            <div className="space-y-1 text-left px-2">
+              {legalItems.map((item) => (
+                <Link 
+                  key={item.path} 
+                  to={item.path}
+                  className={cn(
+                    "block px-2 py-2 min-h-[36px] text-xs font-semibold transition-colors uppercase tracking-[0.2em] flex items-center",
+                    location.pathname === item.path ? "text-white" : "text-zinc-600 hover:text-zinc-400"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <a 
+                href="mailto:hello@filevanish.com" 
+                className="block px-2 py-2 min-h-[36px] text-xs font-semibold text-zinc-600 hover:text-emerald-500 transition-colors uppercase tracking-[0.2em] flex items-center"
+              >
+                Support
+              </a>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      {/* Main Content Area */}
+      <div className="flex-1 flex flex-col h-screen overflow-hidden relative">
+        {/* Unified Header Bar */}
+        <header className="flex h-16 sm:h-20 items-center justify-between px-4 sm:px-10 border-b border-zinc-900 bg-black sticky top-0 z-30 shadow-2xl shrink-0 backdrop-blur-xl bg-black/80">
+          <div className="flex items-center gap-2 sm:gap-3">
+            {/* Mobile Menu Toggle - Min 44px target */}
+            <Button variant="ghost" size="icon" className="lg:hidden h-11 w-11 -ml-1 sm:-ml-2 mr-1 sm:mr-2 text-white hover:bg-zinc-900" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+              <Menu className="w-6 h-6" />
+            </Button>
+            
+            <div className="flex items-center gap-2 sm:gap-3 text-[10px] sm:text-[12px] font-black uppercase tracking-[0.3em] sm:tracking-[0.4em] text-zinc-600">
+              <Link to="/" className="hover:text-white transition-colors h-11 flex items-center">Workspace</Link>
+              <ChevronRight className="w-3.5 h-3.5 opacity-20" />
+              <span className="text-white truncate max-w-[80px] sm:max-w-none">
+                {location.pathname === '/' ? 'Dashboard' : location.pathname.substring(1).charAt(0).toUpperCase() + location.pathname.substring(2)}
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 sm:gap-6">
+            <div className="hidden xs:flex items-center gap-2.5 px-3 py-1.5 bg-emerald-500/5 rounded-full border border-emerald-500/10 h-9">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
+              <span className="text-[8px] sm:text-[10px] font-black text-emerald-500 uppercase tracking-[0.2em] sm:tracking-[0.3em]">Secure</span>
+            </div>
+            <div className="hidden sm:block h-4 w-px bg-zinc-800" />
+            <div className="flex items-center gap-2 sm:gap-2.5 px-2.5 sm:px-3 py-1.5 bg-zinc-900 rounded-xl border border-zinc-800 shadow-2xl group h-9">
+              <Activity className="w-3 h-3 text-emerald-500 group-hover:animate-pulse" />
+              <span className="text-[9px] sm:text-[10px] font-black text-white uppercase tracking-tighter tabular-nums font-mono">
+                {ping !== null ? `${ping}ms` : '-- ms'}
+              </span>
+            </div>
+          </div>
+        </header>
+
+        {/* Mobile Nav Drawer (AnimatePresence for smooth entry) */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <>
+              <motion.div 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setMobileMenuOpen(false)}
+                className="lg:hidden fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
+              />
+              <motion.div 
+                initial={{ x: '-100%' }}
+                animate={{ x: 0 }}
+                exit={{ x: '-100%' }}
+                transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+                className="lg:hidden fixed inset-y-0 left-0 z-50 w-[280px] bg-black border-r border-zinc-900 p-6 shadow-2xl flex flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
+              >
+                <div className="flex justify-between items-center mb-12 h-11">
+                  <div className="flex items-center gap-3">
+                    <img src="/logo-mark.svg" className="h-8 w-8" alt="Logo" />
+                    <span className="text-sm font-black tracking-widest">FileVanish</span>
+                  </div>
+                  <Button variant="ghost" size="icon" className="h-11 w-11 text-white hover:bg-zinc-900" onClick={() => setMobileMenuOpen(false)}>
+                    <X className="w-6 h-6" />
+                  </Button>
+                </div>
+                <nav className="flex-1 space-y-4 overflow-y-auto no-scrollbar pr-2">
+                  {navItems.map((item) => (
+                    <Link 
+                      key={item.path} 
+                      to={item.path} 
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={cn(
+                        "flex items-center gap-4 px-4 h-[48px] rounded-2xl text-[13px] font-black tracking-widest transition-all",
+                        location.pathname === item.path ? "bg-emerald-500 text-black shadow-lg shadow-emerald-500/20" : "text-zinc-500 active:bg-zinc-900"
+                      )}
+                    >
+                      <item.icon className="w-5 h-5" />
+                      {item.label}
+                    </Link>
+                  ))}
+                </nav>
+                <div className="mt-auto pt-8 border-t border-zinc-900 space-y-1 pb-10">
+                  {legalItems.map((item) => (
+                    <Link 
+                      key={item.path} 
+                      to={item.path} 
+                      onClick={() => setMobileMenuOpen(false)} 
+                      className="block px-4 py-2 min-h-[36px] text-xs font-semibold text-zinc-600 tracking-widest flex items-center"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                  <a 
+                    href="mailto:hello@filevanish.com" 
+                    className="block px-4 py-2 min-h-[36px] text-xs font-semibold text-zinc-600 tracking-widest flex items-center"
+                  >
+                    Support
+                  </a>
+                </div>
+              </motion.div>
+            </>
+          )}
+        </AnimatePresence>
+
+        <main className="flex-1 flex flex-col overflow-hidden relative custom-scrollbar bg-black">
+          <div className="flex-1 overflow-y-auto relative grid-lines flex flex-col pb-24 lg:pb-0">
+            <div className="max-w-5xl mx-auto w-full p-4 sm:p-16 relative z-10 animate-fade-in flex-1">
+              {children}
+            </div>
+            
+            {/* Dark Integrated Footer */}
+            <footer className="w-full py-24 px-6 sm:px-10 border-t border-zinc-900 bg-black relative z-10">
+              <div className="max-w-4xl mx-auto flex flex-col items-center justify-center text-center gap-12">
+                <div className="flex flex-col items-center gap-5">
+                  <div className="flex items-center gap-4">
+                    {settings.logoUrl ? (
+                      <img src={settings.logoUrl} className="h-10 w-10 grayscale invert brightness-200 object-contain" alt={settings.companyName} />
+                    ) : (
+                      <img src="/logo-mark.svg" className="h-10 w-10 grayscale invert brightness-200" alt="FileVanish" />
+                    )}
+                    <span className="text-[20px] font-black uppercase tracking-[0.6em] text-white leading-none">{settings.companyName}</span>
+                  </div>
+                  <p className="text-[11px] font-black text-zinc-600 uppercase tracking-[0.4em]">© 2026 All cryptographic rights reserved</p>
+                </div>
+                
+                <div className="h-px w-32 bg-zinc-900" />
+                
+                <div className="flex flex-col items-center gap-5">
+                  <div className="flex items-center gap-3.5 group cursor-default">
+                    <div className="w-2 h-2 rounded-full bg-emerald-500/40 group-hover:bg-emerald-500 transition-all shadow-[0_0_15px_rgba(16,185,129,0.3)]" />
+                    <span className="text-[12px] font-black uppercase tracking-[0.5em] text-zinc-500 group-hover:text-zinc-300 transition-colors font-mono">Distributed at the Global Edge</span>
+                  </div>
+                  <div className="px-5 py-2 bg-zinc-900/50 rounded-full border border-zinc-800/50 backdrop-blur-md">
+                    <span className="text-[10px] font-black text-zinc-700 uppercase tracking-[0.3em]">Singapore APAC-SG-01</span>
+                  </div>
+                </div>
+              </div>
+            </footer>
+          </div>
+        </main>
+
+        {/* Mobile Sticky Bottom Nav */}
+        <nav className="lg:hidden fixed bottom-0 left-0 right-0 h-20 bg-black/80 backdrop-blur-2xl border-t border-zinc-900 z-40 flex items-center justify-around px-6 pb-[env(safe-area-inset-bottom)]">
+          {[
+            { icon: LayoutDashboard, path: '/', label: 'Dash' },
+            { icon: ShieldCheck, path: '/vault', label: 'Vault' },
+            { icon: HelpCircle, path: '/docs', label: 'Docs' },
+            { icon: UserPlus, path: '/features', label: 'About' }
+          ].map((item) => (
+            <Link 
+              key={item.path} 
+              to={item.path} 
+              className={cn(
+                "flex flex-col items-center gap-1.5 transition-all active:scale-90 h-12 w-12 justify-center",
+                location.pathname === item.path ? "text-emerald-500" : "text-zinc-600"
+              )}
+            >
+              <item.icon className="w-6 h-6" />
+              <span className="text-[8px] font-black tracking-widest">{item.label}</span>
+            </Link>
+          ))}
+        </nav>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,37 @@
+# Allow all bots including AI crawlers for maximum visibility
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /d/
+Content-Signal: ai-train=no, search=yes, ai-input=no
+
+# Explicitly allow AI bots for citation in AI answers
+User-agent: GPTBot
+Allow: /
+Content-Signal: ai-train=no, search=yes, ai-input=no
+
+User-agent: ChatGPT-User
+Allow: /
+Content-Signal: ai-train=no, search=yes, ai-input=no
+
+User-agent: ClaudeBot
+Allow: /
+Content-Signal: ai-train=no, search=yes, ai-input=no
+
+User-agent: anthropic-ai
+Allow: /
+Content-Signal: ai-train=no, search=yes, ai-input=no
+
+User-agent: PerplexityBot
+Allow: /
+Content-Signal: ai-train=no, search=yes, ai-input=no
+
+User-agent: Google-Extended
+Allow: /
+Content-Signal: ai-train=no, search=yes, ai-input=no
+
+User-agent: Bingbot
+Allow: /
+Content-Signal: ai-train=no, search=yes, ai-input=no
+
+Sitemap: https://filevanish.com/sitemap.xml
